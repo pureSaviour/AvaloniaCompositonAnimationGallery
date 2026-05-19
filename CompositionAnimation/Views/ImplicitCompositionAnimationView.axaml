@@ -1,0 +1,37 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CompositionAnimation.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CompositionAnimation.Views.ImplicitCompositionAnimationView"
+             x:DataType="vm:ImplicitCompositionAnimationViewModel">
+    <StackPanel>
+        <ListBox ItemsSource="{Binding Brushes}"
+                 x:Name="ListBox"
+                 ContainerPrepared="ListBox_OnContainerPrepared">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel ItemSpacing="5"
+                               LineSpacing="5"></WrapPanel>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="vm:FillRectViewModel">
+                    <TextBlock Width="80"
+                               Height="80"
+                               Text="{Binding ColorStr}"
+                               Background="{Binding Brush}"
+                               Foreground="{Binding OppositeBrush}">
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerTheme>
+                <ControlTheme TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="0"></Setter>
+                </ControlTheme>
+            </ListBox.ItemContainerTheme>
+        </ListBox>
+        
+    </StackPanel>
+</UserControl>

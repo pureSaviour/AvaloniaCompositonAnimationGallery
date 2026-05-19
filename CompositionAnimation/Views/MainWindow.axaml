@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CompositionAnimation.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:compositionAnimation="clr-namespace:CompositionAnimation"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="CompositionAnimation.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="CompositionAnimation">
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Resources>
+        <ControlTheme TargetType="Button"
+                      x:Key="TextBoxTheme">
+            <Setter Property="Width" Value="200"></Setter>
+            <Setter Property="Height" Value="50"></Setter>
+            <Setter Property="Padding" Value="5"></Setter>
+            <Setter Property="Margin" Value="5"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="Background" Value="Transparent"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+        </ControlTheme>
+    </Window.Resources>
+    <DockPanel LastChildFill="True">
+        <StackPanel Orientation="Vertical" DockPanel.Dock="Left">
+            <Button Theme="{StaticResource TextBoxTheme}"
+                    x:Name="ImplicitAnimation"
+                    Content="ImplicitAnimation"
+                    Command="{Binding ChangeVmToCommand}"
+                    CommandParameter="ImplicitAnimation">
+            </Button>
+        </StackPanel>
+        <ContentControl Content="{Binding CurrentViewModel}">
+        </ContentControl>
+    </DockPanel>
+    
+
+</Window>
